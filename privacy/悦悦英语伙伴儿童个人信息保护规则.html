@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>儿童个人信息保护规则</title>
+<meta name="description" content="本规则说明我们如何收集、使用、存储和保护不满14周岁儿童的个人信息，以及监护人享有的权利与行使方式。">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph：分享到微信/社交平台时显示卡片 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="儿童个人信息保护规则">
+<meta property="og:description" content="致监护人：请与孩子一起阅读，了解我们如何处理儿童个人信息。">
+
+<style>
+  :root{
+    --brand:#1a6fdd;
+    --brand-dark:#0f4fa8;
+    --ink:#1c2430;
+    --ink-soft:#4a5666;
+    --ink-faint:#78848f;
+    --line:#e3e8ee;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --warn-bg:#fff8e8;
+    --warn-line:#f0d089;
+    --warn-ink:#6b4f0d;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(20,35,60,.06),0 8px 24px rgba(20,35,60,.06);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:80px;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ============ 顶部条 ============ */
+  .topbar{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:12px 24px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .topbar-logo{
+    font-size:14px; font-weight:700; color:var(--brand-dark);
+    letter-spacing:.02em; white-space:nowrap;
+  }
+  .topbar-meta{
+    margin-left:auto; font-size:13px; color:var(--ink-faint);
+    display:flex; gap:16px; align-items:center; white-space:nowrap;
+  }
+  .topbar-meta b{color:var(--ink-soft); font-weight:600;}
+  #progress{
+    position:absolute; left:0; bottom:-1px; height:2px; width:0%;
+    background:linear-gradient(90deg,var(--brand),#4aa3ff);
+    transition:width .1s linear;
+  }
+
+  /* ============ 布局 ============ */
+  .wrap{
+    max-width:1180px; margin:0 auto; padding:32px 24px 80px;
+    display:grid; grid-template-columns:248px minmax(0,1fr); gap:36px;
+    align-items:start;
+  }
+
+  /* ============ 侧边目录 ============ */
+  .toc{
+    position:sticky; top:76px;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:18px 14px; max-height:calc(100vh - 110px); overflow-y:auto;
+  }
+  .toc-title{
+    font-size:12px; font-weight:700; color:var(--ink-faint);
+    letter-spacing:.12em; padding:0 8px 12px; text-transform:uppercase;
+  }
+  .toc a{
+    display:block; padding:8px 10px; margin:2px 0;
+    font-size:13.5px; color:var(--ink-soft); text-decoration:none;
+    border-radius:8px; border-left:2px solid transparent;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .toc a:hover{background:#f0f5fd; color:var(--brand-dark);}
+  .toc a.active{
+    background:#eaf2fe; color:var(--brand-dark);
+    font-weight:600; border-left-color:var(--brand);
+  }
+  .toc a.sub{padding-left:22px; font-size:13px; color:var(--ink-faint);}
+
+  /* ============ 正文卡片 ============ */
+  main{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:44px 48px 52px; min-width:0;
+  }
+
+  .doc-head{border-bottom:2px solid var(--line); padding-bottom:24px; margin-bottom:8px;}
+  h1{
+    font-size:29px; line-height:1.4; margin:0 0 16px;
+    letter-spacing:-.01em;
+  }
+  .ver{
+    display:flex; flex-wrap:wrap; gap:8px 24px;
+    font-size:13.5px; color:var(--ink-faint);
+  }
+  .ver span b{color:var(--ink-soft); font-weight:600;}
+
+  h2{
+    font-size:20px; margin:44px 0 14px; padding-top:8px;
+    letter-spacing:-.005em; scroll-margin-top:80px;
+  }
+  h2 .num{color:var(--brand); margin-right:8px; font-variant-numeric:tabular-nums;}
+  h3{font-size:16px; margin:26px 0 10px; color:var(--ink);}
+  p{margin:12px 0;}
+  ol,ul{padding-left:24px; margin:12px 0;}
+  li{margin:8px 0;}
+  a{color:var(--brand-dark);}
+
+  strong{font-weight:600;}
+
+  /* 高亮义务条款 */
+  .key{
+    background:linear-gradient(transparent 62%,#ffe9a8 62%);
+    font-weight:600;
+  }
+
+  /* ============ 提示框 ============ */
+  .notice{
+    background:#f2f7ff; border:1px solid #cfe0fa;
+    border-left:4px solid var(--brand);
+    border-radius:10px; padding:16px 20px; margin:20px 0;
+    font-size:15px; color:#12365f;
+  }
+  .notice .lbl{
+    display:block; font-size:12px; font-weight:700;
+    letter-spacing:.1em; color:var(--brand-dark); margin-bottom:6px;
+  }
+  .notice ul{margin:8px 0 0; padding-left:20px;}
+
+  .warn{
+    background:var(--warn-bg); border:1px solid var(--warn-line);
+    border-left:4px solid #e0a52a;
+    border-radius:10px; padding:16px 20px; margin:20px 0;
+    font-size:15px; color:var(--warn-ink);
+  }
+  .warn .lbl{
+    display:block; font-size:12px; font-weight:700;
+    letter-spacing:.1em; margin-bottom:6px;
+  }
+
+  .kid{
+    background:#f3fbf5; border:1px solid #c8e8d3;
+    border-left:4px solid #35a866;
+    border-radius:10px; padding:16px 20px; margin:20px 0;
+    font-size:15px; color:#1c5235;
+  }
+  .kid .lbl{
+    display:block; font-size:12px; font-weight:700;
+    letter-spacing:.1em; color:#1e7a4c; margin-bottom:6px;
+  }
+
+  /* ============ 表格 ============ */
+  .tbl-wrap{overflow-x:auto; margin:18px 0; border:1px solid var(--line); border-radius:10px;}
+  table{border-collapse:collapse; width:100%; font-size:14px; min-width:640px;}
+  th{
+    background:#f4f7fb; text-align:left; font-weight:600;
+    color:var(--ink-soft); padding:11px 14px;
+    border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  td{padding:11px 14px; border-bottom:1px solid #eef1f5; vertical-align:top; color:var(--ink-soft);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafbfd;}
+
+  /* ============ 占位符 ============ */
+  .ph{
+    background:#fff2f2; color:#b4362f;
+    border:1px dashed #e8a5a1; border-radius:5px;
+    padding:1px 6px; font-size:.93em; font-weight:600;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  .legend{
+    font-size:13px; color:var(--ink-faint); margin:16px 0 0;
+    padding:12px 16px; background:#fafbfd;
+    border:1px dashed var(--line); border-radius:10px;
+  }
+
+  /* ============ 联系方式 ============ */
+  .contact{
+    background:#fafbfd; border:1px solid var(--line);
+    border-radius:10px; padding:6px 20px; margin:18px 0;
+  }
+  .contact div{
+    display:flex; gap:14px; padding:11px 0;
+    border-bottom:1px dashed #e8edf3; font-size:15px;
+  }
+  .contact div:last-child{border-bottom:none;}
+  .contact dt{width:150px; flex:none; color:var(--ink-faint); font-size:14px;}
+  .contact dd{margin:0; color:var(--ink-soft);}
+
+  /* ============ 页脚 ============ */
+  footer{
+    max-width:1180px; margin:0 auto; padding:0 24px 60px;
+    color:var(--ink-faint); font-size:13px; text-align:center;
+  }
+  footer .fline{border-top:1px solid var(--line); padding-top:22px;}
+  footer a{color:var(--ink-soft);}
+
+  #top{
+    position:fixed; right:24px; bottom:24px; z-index:90;
+    width:42px; height:42px; border-radius:50%;
+    background:#fff; border:1px solid var(--line); box-shadow:var(--shadow);
+    color:var(--ink-soft); font-size:17px; cursor:pointer;
+    display:none; place-items:center;
+  }
+  #top:hover{color:var(--brand-dark);}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr; padding:20px 16px 60px; gap:0;}
+    .toc{
+      position:static; max-height:none; margin-bottom:20px; padding:14px 12px;
+    }
+    .toc-cols{columns:2; column-gap:12px;}
+    .toc a{break-inside:avoid;}
+    main{padding:26px 20px 34px; border-radius:12px;}
+    h1{font-size:23px;}
+    h2{font-size:18px; margin-top:36px;}
+    .topbar-meta{display:none;}
+    .topbar-inner{padding:10px 16px;}
+    body{font-size:15.5px;}
+  }
+  @media (max-width:560px){
+    .toc-cols{columns:1;}
+    .contact div{flex-direction:column; gap:4px;}
+    .contact dt{width:auto;}
+  }
+
+  @media print{
+    body{background:#fff; font-size:11pt;}
+    .topbar,.toc,#top{display:none !important;}
+    .wrap{display:block; padding:0; max-width:none;}
+    main{box-shadow:none; border:none; padding:0;}
+    h2{page-break-after:avoid;}
+    table{page-break-inside:avoid;}
+    a{color:inherit; text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部条 ===== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-logo">悦悦英语伙伴</div>
+    <div class="topbar-meta">
+      <span>生效 <b>2026-12-04</b></span>
+      <span>版本 <b>V【1.0】</b></span>
+      <span><a href="#hist">历史版本</a></span>
+    </div>
+    <div id="progress"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== 目录 ===== -->
+  <nav class="toc" aria-label="目录">
+    <div class="toc-title">目录 / Contents</div>
+    <div class="toc-cols">
+      <a href="#intro">导言与阅读提示</a>
+      <a href="#s1"><span class="num">一</span>适用范围与身份识别</a>
+      <a href="#s2"><span class="num">二</span>信息收集与使用</a>
+      <a href="#s3"><span class="num">三</span>监护人同意的取得与核验</a>
+      <a href="#s4"><span class="num">四</span>委托处理、提供与公开</a>
+      <a href="#s4" class="sub">受托处理方清单</a>
+      <a href="#s5"><span class="num">五</span>存储地点、期限与保护措施</a>
+      <a href="#s6"><span class="num">六</span>您如何管理儿童个人信息</a>
+      <a href="#s7"><span class="num">七</span>投诉举报与联系我们</a>
+      <a href="#s8"><span class="num">八</span>本规则的更新</a>
+      <a href="#hist">历史版本记录</a>
+      <a href="#deps">上线前合规自查清单</a>
+    </div>
+  </nav>
+
+  <!-- ===== 正文 ===== -->
+  <main>
+
+    <header class="doc-head" id="intro">
+      <h1>悦悦英语伙伴儿童个人信息保护规则</h1>
+      <div class="ver">
+        <span><b>生效日期</b>：<span class="ph">2026 年 12 月 04 日</span></span>
+        <span><b>版本号</b>：<span class="ph">V1.0</span></span>
+        <span><b>上一次修订</b>：<span class="ph">无</span></span>
+        <span><b>运营者</b>：<span class="ph">龚敏斌</span></span>
+      </div>
+    </header>
+
+    <div class="notice">
+      <span class="lbl">致 监 护 人</span>
+      本规则专门说明我们如何处理您所监护的儿童的个人信息。请您在允许孩子使用我们的产品或服务前，与孩子一起完整阅读本规则，<strong>特别是以<b class="key">黄色高亮</b>标示的条款</strong>。如果您不同意本规则，请点击"拒绝"并要求孩子立即停止使用相关功能。
+    </div>
+
+    <div class="kid">
+      <span class="lbl">致 小 朋 友</span>
+      如果你还不满 14 岁，请先把这份说明读给爸爸妈妈或其他监护人听，得到他们同意以后，再来使用我们的产品。
+    </div>
+
+    <p>本规则依据《中华人民共和国个人信息保护法》《中华人民共和国未成年人保护法》《儿童个人信息网络保护规定》《未成年人网络保护条例》等法律法规制定，是《悦悦英语伙伴隐私政策》的组成部分。<strong>涉及儿童个人信息的事项，以本规则为准</strong>；本规则未约定的，适用《悦悦英语伙伴隐私政策》。</p>
+
+    <!-- ===== 一 ===== -->
+    <h2 id="s1"><span class="num">一、</span>适用范围与儿童身份识别</h2>
+    <ol>
+      <li>本规则所称<strong>儿童，是指不满 14 周岁的未成年人</strong>。依据《个人信息保护法》第二十八条，<b class="key">儿童的全部个人信息均属于敏感个人信息</b>，我们按敏感个人信息的标准采取更严格的保护措施。</li>
+      <li>我们通过以下方式识别用户是否为儿童：<span class="ph">用户主动填写出生日期/年龄</span>。</li>
+      <li><strong>关于 14–18 周岁未成年人</strong>：我们按一般未成年人保护要求处理其个人信息，不适用本规则中需监护人同意的特别条款，但适用《未成年人网络保护条例》及我们<span class="ph">【未成年人模式/青少年模式】</span>的相关安排。</li>
+      <li><b class="key">如果我们发现在未取得可证实的监护人同意的情况下收集了儿童个人信息，我们将尽快删除相关数据。</b></li>
+    </ol>
+
+    <!-- ===== 二 ===== -->
+    <h2 id="s2"><span class="num">二、</span>我们如何收集和使用儿童个人信息</h2>
+    <p>我们遵循合法、正当、必要、诚信原则，<strong>仅收集实现具体功能所必需的最少信息</strong>。具体场景如下：</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>业务功能 / 场景</th>
+            <th>收集的儿童个人信息</th>
+            <th>收集目的</th>
+            <th>是否必需</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ph">跟读功能</span></td>
+            <td><span class="ph">语音输入</span></td>
+            <td><span class="ph">课文跟读，提升儿童的语感</span></td>
+            <td><span class="ph">必需</span></td>
+            <td><span class="ph">本机存储，不需联网，也不上传</span></td>
+          </tr>
+          <tr>
+            <td>安全保障</td>
+            <td><span class="ph">设备型号、操作系统版本、IP 地址、崩溃日志</span></td>
+            <td><span class="ph">保障服务安全</span></td>
+            <td>必需</td>
+            <td><span class="ph">保存 3 个月后删除</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol>
+      <li><b class="key">我们不会收集与所提供服务无关的儿童个人信息</b>，也不会因儿童拒绝提供非必要信息而暂停其基本功能。</li>
+      <li>如果处理目的、方式或范围需要超出上述约定，<b class="key">我们会再次以显著方式告知并重新取得您的同意</b>。</li>
+      <li>我们<span class="ph">不会</span>将儿童个人信息用于<span class="ph">1. 定向广告推送；2. 用户画像商业化；3. 自动决策营销</span>。</li>
+    </ol>
+
+    <!-- ===== 三 ===== -->
+    <h2 id="s3"><span class="num">三、</span>监护人同意的取得与核验</h2>
+    <ol>
+      <li>我们在收集儿童个人信息前，会以<strong>显著、清晰的方式</strong>向您告知本规则全部内容，并<b class="key">同时提供"同意"与"拒绝"两个选项</b>。您拒绝的后果是：<span class="ph">仅跟读功能不可用，不影响其他基础功能</span>。</li>
+      <li>我们通过以下方式取得并留存您的同意：<span class="ph">监护人勾选确认</span>。同意记录（<strong>时间、方式、所同意的规则版本</strong>）将保存至<span class="ph">目的实现后 1 年</span>。</li>
+      <li><b class="key">本条告知事项发生实质性变化的，我们会重新征得您的同意。</b></li>
+    </ol>
+
+    <!-- ===== 四 ===== -->
+    <h2 id="s4"><span class="num">四、</span>我们如何委托处理、提供与公开儿童个人信息</h2>
+    <ol>
+      <li><strong>原则</strong>：<b class="key">我们不会向第三方提供儿童个人信息</b>，法律另有规定或取得您单独同意的除外。</li>
+      <li>
+        我们会对受托方开展安全评估并签署委托协议，明确其不得超出授权范围处理，并在协议终止后<span class="ph">删除</span>相关数据。
+      </li>
+      <li><strong>因合并、分立、解散、被宣告破产等需要转移时</strong>，我们会通过<span class="ph">推送通知 / 公告</span>告知接收方的名称与联系方式，并要求其继续受本规则约束；处理方式发生变化的，将重新取得您的同意。</li>
+      <li><strong>公开</strong>：<b class="key">除非取得您的单独同意，或法律、行政法规明确规定，我们不会公开儿童个人信息。</b></li>
+    </ol>
+
+    <!-- ===== 五 ===== -->
+    <h2 id="s5"><span class="num">五、</span>存储地点、期限与保护措施</h2>
+
+    <h3>1. 存储地点</h3>
+    <p>我们在中华人民共和国境内运营中收集和产生的儿童个人信息，<strong>存储于中华人民共和国境内</strong>。确需向境外提供的，将另行告知您境外接收方名称、联系方式、处理目的与方式，<b class="key">取得您的单独同意</b>，并依法开展个人信息保护影响评估。</p>
+
+    <h3>2. 存储期限</h3>
+    <p>我们保存儿童个人信息<strong>不超过实现处理目的所必需的最短时间</strong>，具体为：</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>信息类别</th><th>保存期限</th><th>到期后处理</th></tr></thead>
+        <tbody>
+          <tr><td>账号基础信息</td><td><span class="ph">账号存续期间</span></td><td rowspan="4"><span class="ph">删除或匿名化处理；因法定留存义务需继续保存的，另行说明依据与期限</span></td></tr>
+          <tr><td>使用与浏览记录</td><td><span class="ph">3 个月</span></td></tr>
+          <tr><td>监护人授权记录</td><td><span class="ph">1 年</span></td></tr>
+          <tr><td>安全日志</td><td><span class="ph">3 个月</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. 安全保护措施</h3>
+    <p>儿童个人信息适用<strong>高于一般个人信息</strong>的保护等级：</p>
+    <ul>
+      <li>传输与存储全程<span class="ph">采用 SSL/TLS 加密</span>；</li>
+      <li><b class="key">严格设定内部访问权限</b>，仅<span class="ph">运维岗位</span>因履职需要在最小范围内知悉，访问行为全程留痕审计；</li>
+      <li>具备技术能力，防止违法复制、下载儿童个人信息；</li>
+      <li>已制定儿童个人信息安全事件应急预案。发生泄露、篡改、丢失时，将立即采取补救措施，<b class="key">并按规定向有关主管部门报告、通知您</b>。</li>
+    </ul>
+
+    <h3>4. 专人负责</h3>
+    <p>依据《儿童个人信息网络保护规定》第八条，我们已<span class="ph">指定龚敏斌</span>专人负责儿童个人信息保护工作，联系方式见第七条。</p>
+
+    <!-- ===== 六 ===== -->
+    <h2 id="s6"><span class="num">六、</span>您如何管理儿童的个人信息</h2>
+    <p>您可以通过以下方式行使下列权利：<strong>发送邮件至<span class="ph">gongwayne@hotmail.com</span></strong>。我们将在<b class="key"><span class="ph">7</span>个工作日内</b>响应您的请求；拒绝请求的，将书面说明理由。</p>
+    <ol>
+      <li><strong>查阅、复制、更正、补充、删除</strong>儿童的个人信息；</li>
+      <li><strong>撤回同意</strong>：撤回后我们将停止相应处理活动，但不影响撤回前已进行处理的效力；可能导致部分功能无法使用；</li>
+      <li><strong>注销儿童账号</strong>：注销后相关信息将被删除或匿名化。<b class="key">该操作不可恢复，请谨慎操作。</b></li>
+      <li><strong>转移</strong>：符合国家网信部门规定条件的，我们将提供个人信息转移的途径；</li>
+      <li>出现下列情形时，我们将<strong>主动删除</strong>儿童个人信息：处理目的已实现、无法实现或不再必要；我们停止提供产品或服务，或保存期限届满；您撤回同意；我们违反法律、行政法规或违反约定处理信息；法律、行政法规规定的其他情形。</li>
+    </ol>
+
+    <!-- ===== 七 ===== -->
+    <h2 id="s7"><span class="num">七、</span>投诉举报与联系我们</h2>
+    <dl class="contact">
+      <div><dt>儿童个人信息保护负责人</dt><dd><span class="ph">龚敏斌</span>，邮箱 <span class="ph">gongwayne@hotmail.com</span></dd></div>
+      <div><dt>投诉举报渠道</dt><dd><span class="ph">邮箱: gongwayne@hotmail.com</span>，我们将在 <span class="ph">7</span> 个工作日内受理并反馈处理结果</dd></div>
+      <div><dt>外部举报途径</dt><dd>您亦可向国家网信部门违法违规举报平台（<strong>12377</strong>）反映涉及未成年人网络保护的违法违规行为</dd></div>
+    </dl>
+
+    <!-- ===== 八 ===== -->
+    <h2 id="s8"><span class="num">八、</span>本规则的更新</h2>
+    <ol>
+      <li>我们可能适时修订本规则。修订后将在<span class="ph">App 内弹窗</span>公示，并同步更新本页顶部的<strong>生效日期与版本号</strong>。</li>
+      <li><b class="key">涉及处理目的、处理方式、处理的信息种类、保存期限、对外提供范围等实质性变化的，我们会重新征得您的同意。</b></li>
+      <li>您可随时通过下方"历史版本记录"查阅往期文本。</li>
+    </ol>
+
+    <!-- ===== 历史版本 ===== -->
+    <h2 id="hist">历史版本记录</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>版本号</th><th>生效日期</th><th>主要变更</th><th>文本</th></tr></thead>
+        <tbody>
+          <tr><td>V<span class="ph">1.0</span></td><td><span class="ph">2026-12-04</span></td><td>首次发布</td><td><a href="#intro">当前版本</a></td></tr>
+          <tr><td colspan="4"><span class="ph">每次修订在此新增一行，并将旧版全文存档为可访问地址（如 /privacy/children-v1.0.html），不得覆盖。</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">监管抽查与应用商店审核通常会核对"<strong>生效日期 + 版本号 + 历史版本可回溯</strong>"三项。旧版本文本必须保持可访问，不要直接覆盖。</p>
+
+    <p style="margin-top:28px; text-align:right; color:var(--ink-faint); font-size:14px;">
+      生效日期：<span class="ph">2026 年 12 月 04 日</span>　版本 V<span class="ph">1.0</span>
+    </p>
+
+  </main>
+</div>
+
+<footer>
+  <div class="fline">
+    <a href="#intro">返回顶部</a>　·　<a href="#s7">联系我们</a>　·　<a href="#hist">历史版本</a>
+  </div>
+</footer>
+
+<button id="top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var bar = document.getElementById('progress');
+  var toTop = document.getElementById('top');
+  var ticking = false;
+
+  function onScroll(){
+    var h = document.documentElement;
+    var scrolled = h.scrollTop || document.body.scrollTop;
+    var max = (h.scrollHeight - h.clientHeight) || 1;
+    bar.style.width = Math.min(100, (scrolled / max) * 100) + '%';
+    toTop.style.display = scrolled > 500 ? 'grid' : 'none';
+
+    // 高亮当前章节：取最后一个已越过阈值的标题
+    var pos = scrolled + 120, idx = -1;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].offsetTop <= pos) idx = i;
+    }
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if (idx >= 0) links[idx].classList.add('active');
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function(){
+    if (!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+  }, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // 内嵌模式：?embed=1 时隐藏顶部条与目录
+  if (/[?&]embed=1/.test(window.location.search)){
+    var t = document.querySelector('.topbar'), n = document.querySelector('.toc');
+    if (t) t.style.display = 'none';
+    if (n) n.style.display = 'none';
+    document.documentElement.style.scrollPaddingTop = '16px';
+  }
+})();
+</script>
+</body>
+</html>
